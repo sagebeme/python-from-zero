@@ -1,0 +1,4 @@
+# Jamii Wholesalers. Programs are welcome to read the prices.
+User-agent: *
+Disallow: /customers
+Crawl-delay: 2
