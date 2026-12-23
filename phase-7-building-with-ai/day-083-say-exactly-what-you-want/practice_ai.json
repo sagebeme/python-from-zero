@@ -1,0 +1,11 @@
+[
+  {"system": "^What is this message about", "when": "chairs", "reply": "Other."},
+  {"system": "^What is this message about", "when": "borrow|9000", "reply": "This message is about borrowing money from the group."},
+  {"system": "^What is this message about", "when": "sent the 500|fine is paid", "reply": "Payment"},
+  {"system": "^What is this message about", "when": "travelling|hospital", "reply": "The member explains why they can't be there."},
+  {"system": "^What is this message about", "reply": "It's a question about the meeting."},
+  {"when": "borrow|9000|loan", "reply": "loan"},
+  {"when": "sent the 500|paid", "reply": "payment"},
+  {"when": "hospital|won't make it", "reply": "absence"},
+  {"reply": "other"}
+]
