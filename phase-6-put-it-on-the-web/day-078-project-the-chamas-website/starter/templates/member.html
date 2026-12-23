@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ member.name }}</h1>
+<p>Savings</p>
+<p class="big">{{ savings | kes }}</p>
+
+{% if me.id == member.id %}
+<h2>Pay a contribution</h2>
+<form method="post" action="/pay">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if mistake %}<p class="mistake">{{ mistake }}</p>{% endif %}
+
+  <label for="amount">Shillings</label>
+  <input id="amount" name="amount" type="number" min="1" max="250000" step="1" value="500" required>
+
+  <button>Pay by M-Pesa</button>
+</form>
+{% endif %}
+
+{% if asked %}
+<h2>Not in the book</h2>
+<p class="quiet">waiting: answer on your phone, then load this page again. check: Mama Atieno will look at it.</p>
+<table>
+  <thead>
+    <tr><th>Status</th><th class="money">Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for request in asked %}
+    <tr><td>{{ request.status }}</td><td class="money">{{ request.amount | kes }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Payments</h2>
+{% if payments %}
+<table>
+  <thead>
+    <tr><th>Date</th><th>For</th><th class="money">Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for payment in payments %}
+    <tr>
+      <td>{{ payment.paid_on }}</td>
+      <td>{{ payment.kind }}</td>
+      <td class="money">{{ payment.amount | kes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nothing paid yet.</p>
+{% endif %}
+{% endblock %}

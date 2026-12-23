@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}All members{% endblock %}
+
+{% block content %}
+<h1>All members</h1>
+
+{% if to_check %}
+<h2>Please look at these</h2>
+<p class="quiet">M-Pesa said something that doesn't fit. Nothing was written in the book.</p>
+<table>
+  <thead>
+    <tr><th>Member</th><th>Code</th><th class="money">Asked for</th></tr>
+  </thead>
+  <tbody>
+    {% for request in to_check %}
+    <tr>
+      <td>{{ request.name }}</td>
+      <td>{{ request.receipt or "none" }}</td>
+      <td class="money">{{ request.amount | kes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Write a payment in the book</h2>
+<form method="post" action="/treasurer/payments">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+
+  <label for="member">Who paid</label>
+  <select id="member" name="member_id">
+    {% for member in members %}
+    <option value="{{ member.id }}" {% if typed.member_id == member.id | string %}selected{% endif %}>{{ member.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="kind">What for</label>
+  <select id="kind" name="kind">
+    {% for kind in kinds %}
+    <option {% if typed.kind == kind %}selected{% endif %}>{{ kind }}</option>
+    {% endfor %}
+  </select>
+  {% if mistakes.kind %}<p class="mistake">{{ mistakes.kind }}</p>{% endif %}
+
+  <label for="paid_on">Date</label>
+  <input id="paid_on" name="paid_on" type="date" value="{{ typed.paid_on }}">
+  {% if mistakes.paid_on %}<p class="mistake">{{ mistakes.paid_on }}</p>{% endif %}
+
+  <label for="amount">Shillings</label>
+  <input id="amount" name="amount" inputmode="numeric" value="{{ typed.amount }}">
+  {% if mistakes.amount %}<p class="mistake">{{ mistakes.amount }}</p>{% endif %}
+
+  <label for="code">M-Pesa code (leave empty for cash)</label>
+  <input id="code" name="code" value="{{ typed.code }}" autocapitalize="characters" autocomplete="off">
+  {% if mistakes.code %}<p class="mistake">{{ mistakes.code }}</p>{% endif %}
+
+  <button>Record</button>
+</form>
+
+<h2>Savings</h2>
+<table>
+  <thead>
+    <tr><th>Name</th><th class="money">Savings</th></tr>
+  </thead>
+  <tbody>
+    {% for member in members %}
+    <tr>
+      <td><a href="/members/{{ member.id }}">{{ member.name }}</a></td>
+      <td class="money">{{ member.savings | kes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
