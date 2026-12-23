@@ -1,0 +1,7 @@
+[
+  {"when": "how long", "reply": "How long for what?"},
+  {"when": "borrow|loan", "reply": "In many savings groups you can borrow up to a few times what you've saved. Ask your treasurer what the rule is in yours."},
+  {"when": "chama", "reply": "A chama is a group of people, usually friends or neighbours, who save money together and lend it to each other."},
+  {"when": "umoja", "reply": "Umoja has 48 members and was started in 1998."},
+  {"when": "^(hi|hello|habari)", "reply": "Hello! What would you like to know?"}
+]
