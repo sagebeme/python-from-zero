@@ -1,0 +1,12 @@
+[
+  {"question": "How much can I borrow?", "rule": 5},
+  {"question": "What is the penalty for coming late?", "rule": 3},
+  {"question": "What does it cost to join?", "rule": 11},
+  {"question": "What is the riba?", "rule": 6},
+  {"question": "How do I quit the group?", "rule": 12},
+  {"question": "What if I miss a meeting?", "rule": 4},
+  {"question": "How long do I have to pay back a loan?", "rule": 7},
+  {"question": "Who pays for a funeral?", "rule": 9},
+  {"question": "When do we meet?", "rule": 1},
+  {"question": "How do we vote?", "rule": 10}
+]
