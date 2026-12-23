@@ -15,3 +15,7 @@ Thumbs.db
 .idea/
 /_site/
 /scratch/
+# What the lessons' own programs write
+/phase-5-*/day-*/starter/*.png
+/phase-5-*/day-*/starter/*.xlsx
+/phase-5-*/day-*/starter/report-*/
