@@ -199,10 +199,12 @@ def main(argv: list[str]) -> int:
         total += len(solution[name])
         if not solution[name]:
             problems[name].append("no tests ran against solution/")
-        problems[name] += [f"solution {t['outcome']} ({t['when']}): {t['nodeid'].split('::', 1)[1]}"
-                           for t in solution[name] if t["outcome"] != "passed"]  # fmt: skip
-        problems[name] += [f"starter {t['outcome']}, so the test proves nothing: {t['nodeid'].split('::', 1)[1]}"
-                           for t in starter[name] if t["outcome"] != "failed" and not t["passes_on_starter"]]  # fmt: skip
+        for t in solution[name]:
+            if t["outcome"] != "passed":
+                problems[name].append(f"solution {t['outcome']} ({t['when']}): {t['nodeid'].split('::', 1)[1]}")
+        for t in starter[name]:
+            if t["outcome"] != "failed" and not t["passes_on_starter"]:
+                problems[name].append(f"starter {t['outcome']}, so it proves nothing: {t['nodeid'].split('::', 1)[1]}")
     for name in dict.fromkeys([*key.values(), *problems]):
         print(("FAIL " if problems[name] else "ok   ") + name)
         for problem in problems[name]:

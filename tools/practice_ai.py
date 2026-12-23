@@ -50,9 +50,9 @@ SAME_MEANING = [
 ]
 MEANING = {word: f"group-{n}" for n, words in enumerate(SAME_MEANING) for word in words}
 SMALL_WORDS = set(
-    "a an and are as at be been before by can do does for from had has have how i if in is it its may me must my no not "
-    "of on or our shall so than that the their them then there they this to up was we what when where which who will "
-    "with you your much many".split()
+    "a an and are as at be been before by can do does for from had has have how i if in is it its may me must my no "
+    "not of on or our shall so than that the their them then there they this to up was we what when where which who "
+    "will with you your much many".split()
 )
 DIMENSIONS = 256
 
@@ -203,9 +203,7 @@ class PracticeAI:
                 "name": rule["tool"]["name"],
                 "arguments": asked if isinstance(asked, str) else json.dumps(asked),
             }
-            message["tool_calls"] = [
-                {"id": f"call_{len(self.requests)}", "type": "function", "function": function}
-            ]
+            message["tool_calls"] = [{"id": f"call_{len(self.requests)}", "type": "function", "function": function}]
         else:
             message["content"] = rule["reply"].replace("{last}", text_of(body["messages"][-1]))
         read = sum(len(text_of(m)) // 4 + 4 for m in body["messages"])

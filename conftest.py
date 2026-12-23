@@ -1,10 +1,10 @@
 """What every day's tests share.
 
-    work   a copy of the folder being tested: the day's starter/ (yours), or solution/ when COURSE_TARGET=solution.
-           Each test gets a new copy, so a test can never spoil your files
-    run    run("hello.py", "arg", stdin="5\\n") runs a file the way you do, and gives back what it printed
-    load   load("members.py") opens a file as a module, to call its functions
-    ai     the practice AI (Days 81-100). See tools/practice_ai.py
+work   a copy of the folder being tested: the day's starter/ (yours), or solution/ when COURSE_TARGET=solution.
+       Each test gets a new copy, so a test can never spoil your files
+run    run("hello.py", "arg", stdin="5\\n") runs a file the way you do, and gives back what it printed
+load   load("members.py") opens a file as a module, to call its functions
+ai     the practice AI (Days 81-100). See tools/practice_ai.py
 """
 
 import json
