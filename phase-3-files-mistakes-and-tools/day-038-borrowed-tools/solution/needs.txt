@@ -1,0 +1,7 @@
+# What the chama's program needs
+requests==2.34.2
+Jinja2==3.1.6      # for web pages
+python_multipart==0.0.37
+
+# more packages, in another file
+-r other.txt
