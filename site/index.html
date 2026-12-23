@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python from Zero</title>
+<meta name="description" content="A free 100-day Python course for complete beginners: from your first line of code to a website with an AI assistant that shows its sources.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Mono&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/shared.js"></script>
+</head>
+<body>
+<a class="skip" href="#days">Skip to the days</a>
+<header class="cloth">
+  <div class="wrap top">
+    <a class="name" href="index.html">Python from Zero</a>
+    <nav aria-label="Main">
+      <a href="index.html#days">The days</a>
+      <a href="day.html?doc=README.md#setting-up">Setting up</a>
+      <a href="day.html?doc=GLOSSARY.md">Glossary</a>
+      <button class="theme" type="button" id="theme">Dark</button>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <h1>One hundred days from your first line of code to your own AI assistant</h1>
+    <div>
+      <p>For people who have never programmed. You help a savings group in Kisumu put its paper book on a computer, about an hour a day, one small job at a time.</p>
+      <p>It's free. The AI part is free too, and works without an account.</p>
+      <a class="btn" id="go" href="day.html?d=1">Start with Day 1</a> <span class="sofar" id="sofar"></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kanga">
+      <svg width="0" height="0" aria-hidden="true"><symbol id="korosho" viewBox="0 0 32 32"><path d="M9 28C2 21 3 8 13 4c9-3 17 4 15 11-1 5-8 7-10 2-1-2 0-4 2-5-3-3-9-1-9 5 0 4 2 6 4 8-1 4-4 4-6 3z"/></symbol></svg>
+      <ol class="motifs" id="motifs" aria-label="The hundred days"></ol>
+      <p class="saying" lang="sw">Haba na haba hujaza kibaba</p>
+    </div>
+    <p class="caption" id="caption"></p>
+  </div>
+</header>
+
+<main>
+<section class="grow">
+  <div class="wrap">
+    <h2>What you can write after each phase</h2>
+    <fieldset class="steps" id="steps"><legend class="vh">Phase</legend></fieldset>
+    <p id="says"></p>
+    <div class="sample"><pre id="code" tabindex="0" aria-label="Program"></pre><pre id="out" tabindex="0" aria-label="What it prints"></pre></div>
+  </div>
+</section>
+<div id="days"></div>
+<noscript><div class="wrap"><p>The list needs JavaScript. The same list is in the file SYLLABUS.md.</p></div></noscript>
+<section class="how">
+  <div class="wrap">
+    <div>
+      <h2>You always know if it's right</h2>
+      <p>Each day has a short lesson, files with gaps, and tests. You fill in the gaps, and the tests tell you what's missing. There's a worked answer for every day, and help for the mistakes people really make.</p>
+      <p>Before you run anything, you guess what it will print. That's how you learn to read code, not only to type it.</p>
+      <p><a href="day.html?doc=README.md#setting-up">Set up your computer</a>. Windows, Mac and Linux all work.</p>
+    </div>
+<pre class="term">$ python course.py test 1
+<span class="bad">FAILED</span> test_day.py::test_hello
+<span class="bad">FAILED</span> test_day.py::test_meeting
+<span class="bad">FAILED</span> test_day.py::test_fix_me
+<span class="bad">FAILED</span> test_day.py::test_kata_name_badge
+<span class="bad">4 failed</span> in 0.25s
+
+$ python course.py test 1
+<span class="good">4 passed in 0.21s</span></pre>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Python from Zero is free to use, change and share, if you say where it's from (<a href="day.html?doc=README.md#licence-and-thanks">CC BY 4.0</a>). Umoja and its members are made up.</p>
+    <p><a href="day.html?doc=SOURCES.md">Sources</a>. Last checked on 24 December 2026. Your progress stays in this browser.</p>
+  </div>
+</footer>
+
+<script src="assets/course.js"></script>
+<script src="assets/samples.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
