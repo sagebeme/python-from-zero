@@ -73,13 +73,16 @@ Every lesson and every test works with the practice AI. If you want a real model
 
    Both run on your laptop. Ollama also offers "cloud" models, which run on its own computers. With those, your words do leave.
 
-3. Tell the course about it. In the course's folder, copy `.env.example` to `.env`. On Windows:
+3. Tell the course about it. Open `.env`, in the course's folder. It's the file from Day 75, with the website's settings in it. Keep those lines, and add these four below them:
 
-   ```bash
-   copy .env.example .env
+   ```text
+   AI_BASE_URL=http://localhost:11434/v1
+   AI_API_KEY=not-needed
+   AI_MODEL=qwen3:1.7b
+   AI_EMBED_MODEL=all-minilm:22m
    ```
 
-   On a Mac or Linux it's `cp .env.example .env`. The file already names Ollama and these two models. Git ignores `.env`, so a key in it isn't saved with your code.
+   `.env.example`, beside it, has the lines for Gemini and OpenAI too. Git ignores `.env`, so a key in it isn't saved with your code.
 
 4. `python course.py check` shows which AI is used. To go back to the practice AI, put a `#` in front of the line `AI_BASE_URL=...` in `.env`.
 
