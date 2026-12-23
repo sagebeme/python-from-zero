@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Add a member{% endblock %}
+
+{% block content %}
+<h1>Add a member</h1>
+<form method="post" action="/join">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{{ name }}" autocomplete="off">
+  {% if mistakes.name %}<p class="mistake">{{ mistakes.name }}</p>{% endif %}
+
+  {# The same three lines for the phone number. type="tel" gives a phone its number keys. #}
+
+  <button>Add</button>
+</form>
+{% endblock %}

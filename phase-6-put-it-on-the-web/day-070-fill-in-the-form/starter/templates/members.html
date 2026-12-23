@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Members of Umoja{% endblock %}
+
+{% block content %}
+<h1>Members</h1>
+<table>
+  <thead>
+    <tr><th>Name</th><th>Phone</th></tr>
+  </thead>
+  <tbody>
+    {% for member in members %}
+    <tr><td>{{ member.name }}</td><td>{{ member.phone }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
