@@ -1,0 +1,9 @@
+[
+  {"when": "can't come, but can I borrow", "reply": "unsure"},
+  {"when": "arrived", "reply": "payment"},
+  {"when": "give back", "reply": "Loan."},
+  {"when": "chairs", "reply": "other"},
+  {"when": "travelling", "reply": "absence"},
+  {"when": "discussed", "reply": "This message is not clear. It may be about a loan."},
+  {"reply": "unsure"}
+]
