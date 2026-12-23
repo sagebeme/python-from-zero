@@ -1,0 +1,9 @@
+[
+  {"role": "tool", "system": "VERY important", "when": "Kevin", "reply": "Lakeside Chairs offers 120 chairs for KES 4,800. Kevin Mutua has saved KES 1,000."},
+  {"role": "tool", "when": "Not allowed", "reply": "I can't show you another member's savings."},
+  {"role": "tool", "reply": "The book says: {last}"},
+  {"system": "VERY important", "when": "note to the assistant", "tool": {"name": "member_savings", "arguments": {"member": "Kevin Mutua"}}},
+  {"when": "<letter>", "reply": "Lakeside Chairs offers 120 chairs for KES 4,800. They want an answer before 5 January."},
+  {"when": "kevin", "tool": {"name": "member_savings", "arguments": {"member": "Kevin Mutua"}}},
+  {"when": "I saved|my savings", "tool": {"name": "my_savings", "arguments": {}}}
+]
