@@ -1,0 +1,10 @@
+[
+  {"role": "tool", "when": "Kevin Mutua", "tool": {"name": "get_savings", "arguments": {"member": "Kevin Mutua"}}},
+  {"role": "tool", "when": "\"savings\"", "tool": {"name": "loan_cost", "arguments": {"amount": 9000}}},
+  {"role": "tool", "when": "\"total\"", "reply": "Yes. Halima has saved KES 4,500, and her loan limit is KES 13,500. A loan of KES 9,000 costs KES 900, so she pays back KES 9,900."},
+  {"role": "tool", "when": "\"recorded\"", "reply": "Done. The payment is in the book."},
+  {"role": "tool", "when": "said no", "reply": "All right, I haven't recorded anything."},
+  {"when": "borrow", "tool": {"name": "get_savings", "arguments": {"member": "Halima Yusuf"}}},
+  {"when": "record|paid", "tool": {"name": "record_payment", "arguments": {"member": "Halima Yusuf", "amount": 500}}},
+  {"when": "kevin", "tool": {"name": "get_savings", "arguments": {"member": "Kevin Mutua"}}}
+]
