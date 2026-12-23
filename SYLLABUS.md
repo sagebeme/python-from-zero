@@ -129,7 +129,7 @@ Ends with: the chama's own website, where members see their savings
 | 74 | What May You See? | permissions, 403 and 404, forged forms (CSRF) |
 | 75 | Keep It Secret | settings from the environment, logging, what never to log |
 | 76 | Pay Once, Count Once | M-Pesa with a pretend M-Pesa: callbacks, duplicates, wrong amounts |
-| 77 | Out in the World | what a host does, HTTPS, a deploy checklist, free choices |
+| 77 | Out in the World | what a host does, HTTPS, a deploy checklist, free choices, one program or many (monolith and microservices) |
 | 78 | Project: The Chama's Website | everything in Phase 6: log in, see your savings, pay, manage |
 
 ## Phase 7: Building with AI
