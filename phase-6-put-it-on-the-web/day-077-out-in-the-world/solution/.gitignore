@@ -1,0 +1,3 @@
+# Files that never go in Git.
+.env
+*.db

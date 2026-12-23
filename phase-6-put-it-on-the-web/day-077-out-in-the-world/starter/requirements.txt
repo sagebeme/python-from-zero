@@ -1,0 +1,4 @@
+# What the host must install. Fixed versions: the host then runs what you tested.
+fastapi
+uvicorn==0.58.0
+jinja2
