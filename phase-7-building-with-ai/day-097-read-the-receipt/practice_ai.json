@@ -1,0 +1,6 @@
+[
+  {
+    "when": "read this receipt",
+    "reply": "{\"shop\": \"DUKA LA MFANO\", \"date\": \"12/12/2026\", \"items\": [{\"name\": \"Sugar 1 kg\", \"quantity\": 2, \"unit_price\": 180, \"amount\": 360}, {\"name\": \"Milk 500 ml\", \"quantity\": 3, \"unit_price\": 65, \"amount\": 195}, {\"name\": \"Tea leaves 250 g\", \"quantity\": 1, \"unit_price\": 220, \"amount\": 220}, {\"name\": \"Bread\", \"quantity\": 4, \"unit_price\": 70, \"amount\": 230}], \"total\": 1055}"
+  }
+]
