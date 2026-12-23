@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Log in to Umoja{% endblock %}
+
+{% block logout %}{% endblock %}
+
+{% block content %}
+<h1>Log in</h1>
+<form method="post" action="/login">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if mistake %}<p class="mistake">{{ mistake }}</p>{% endif %}
+
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" type="tel" value="{{ phone }}" autocomplete="username">
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+
+  <button>Log in</button>
+</form>
+{% endblock %}
