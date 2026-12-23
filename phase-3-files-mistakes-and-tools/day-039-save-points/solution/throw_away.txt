@@ -1,0 +1,2 @@
+# members.txt was spoiled, and not committed yet. Bring back the last saved one.
+git restore members.txt

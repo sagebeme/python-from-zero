@@ -1,0 +1,2 @@
+# The newest commit was a mistake. Undo it with a new commit, so that nothing is lost.
+git revert --no-edit HEAD

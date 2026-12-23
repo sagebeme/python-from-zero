@@ -1,0 +1,5 @@
+# What Git should leave alone, one pattern on each line.
+.env
+.venv/
+__pycache__/
+*.db

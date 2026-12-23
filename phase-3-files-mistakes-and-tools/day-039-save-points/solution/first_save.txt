@@ -1,0 +1,4 @@
+# Make a repository, and save members.txt and .gitignore in one commit.
+git init
+git add members.txt .gitignore
+git commit -m "Add the list of members"
