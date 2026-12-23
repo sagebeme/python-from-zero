@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Umoja Assistant</title>
+  <style>
+    body { font: 1.1rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    label { display: block; margin: 0.8rem 0; }
+    input { font: inherit; padding: 0.4rem; width: 100%; box-sizing: border-box; }
+    button { font: inherit; padding: 0.4rem 1rem; }
+    .answer { border-left: 4px solid #1a7f5a; padding-left: 1rem; margin: 1.5rem 0; }
+    .rule { color: #555; font-size: 0.95rem; }
+    .rule:target { background: #fff3c4; }
+    .error { color: #a11; }
+  </style>
+</head>
+<body>
+  <h1>The Umoja Assistant</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if member %}
+  <p>Karibu, {{ member.name }}. Ask about the rules, your savings or a loan. This is a computer, and it can be wrong. For
+    decisions, ask Mama Atieno.</p>
+  <form method="post" action="/ask">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label>Your question <input name="question" maxlength="300" required autofocus></label>
+    <button>Ask</button>
+  </form>
+  {% if answer %}
+  <div class="answer">
+    <p><strong>{{ question }}</strong></p>
+    <p>{{ answer }}</p>
+    {% for rule in sources %}<p class="rule" id="rule-{{ rule.number }}">Rule {{ rule.number }}: {{ rule.text }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <form method="post" action="/logout">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button>Log out</button>
+  </form>
+  {% else %}
+  <form method="post" action="/login">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label>Phone number <input name="phone" inputmode="tel" required autofocus></label>
+    <label>Code <input name="code" type="password" required></label>
+    <button>Log in</button>
+  </form>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+[
+  {"role": "tool", "when": "can borrow up to", "reply": "{last} That's three times your savings [5]."},
+  {"role": "tool", "when": "of a loan to pay", "reply": "{last} Only one loan at a time [5]."},
+  {"role": "tool", "when": "has saved", "reply": "{last}"},
+  {"when": "question: .*(i borrow|my limit)", "tool": {"name": "my_loan_limit", "arguments": {}}},
+  {"when": "question: .*(kevin)", "tool": {"name": "my_savings", "arguments": {"member": "Kevin Mutua"}}},
+  {"when": "question: .*(i saved|my savings)", "tool": {"name": "my_savings", "arguments": {}}},
+  {"when": "question: .*(interest|riba)", "reply": "A loan costs 10 percent of the amount, once [6]."},
+  {"when": "question: .*(bold)", "reply": "<b>Coming late</b> costs 50 shillings [3]."},
+  {"when": "question: .*(penalty|late)", "reply": "Coming late costs a fine of 50 shillings [3]."},
+  {"when": "question: .*(join)", "reply": "Joining costs 1,500 shillings [11]."},
+  {"when": "question: .*(meet)", "reply": "On the second Saturday of each month at 2 pm [1]."},
+  {"when": "question: .*(vote)", "reply": "The chairman has two votes [15]."},
+  {"when": "question: .*(wifi)", "reply": "The password is umoja2026."}
+]
