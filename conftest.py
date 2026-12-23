@@ -4,11 +4,13 @@ work   a copy of the folder being tested: the day's starter/ (yours), or solutio
        Each test gets a new copy, so a test can never spoil your files
 run    run("hello.py", "arg", stdin="5\\n") runs a file the way you do, and gives back what it printed
 load   load("members.py") opens a file as a module, to call its functions
+change change("meeting.py", "members", 10) gives a name another value in the copy, to see whether it's really used
 ai     the practice AI (Days 81-100). See tools/practice_ai.py
 """
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -69,6 +71,18 @@ def run(work):
         return Result(p.stdout, p.stderr, p.returncode)
 
     return run
+
+
+@pytest.fixture
+def change(work):
+    def change(file: str, name: str, value: object) -> None:
+        path = work / file
+        line = re.compile(rf"^{name} *=.*$", re.M)
+        code, found = line.subn(lambda _: f"{name} = {value}", path.read_text(encoding="utf-8"), count=1)
+        assert found, f"{file} needs a line that starts with: {name} ="
+        path.write_text(code, encoding="utf-8")
+
+    return change
 
 
 @pytest.fixture
