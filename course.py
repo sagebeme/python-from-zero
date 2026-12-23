@@ -80,7 +80,7 @@ def test(day: Path, which: str, args: list[str]) -> int:
     """Run the day's tests."""
     if not find_spec("pytest"):
         stop("pytest is missing. Have you switched on your .venv? See 'Setting up' in README.md")
-    command = [sys.executable, "-m", "pytest", "-q", "--tb=short", str(day / "test_day.py"), *args]
+    command = [sys.executable, "-m", "pytest", "-q", "-rs", "--tb=short", str(day / "test_day.py"), *args]
     env = {**os.environ, "COURSE_TARGET": which, "PYTHONUTF8": "1"}
     return subprocess.run(command, cwd=ROOT, env=env).returncode
 
