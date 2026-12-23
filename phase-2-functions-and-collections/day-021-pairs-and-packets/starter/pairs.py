@@ -1,0 +1,14 @@
+def loan_cost(amount):
+    """Return two things: the interest (10 percent, whole shillings) and the total to pay back."""
+
+
+def share(amount, people):
+    """Return two things: what each person gets in whole shillings, and what's left over."""
+
+
+def total_paid(payments, name):
+    """Return how much `name` has paid in all. `payments` is a list of (name, amount) tuples."""
+
+
+def pair_up(names, amounts):
+    """Return a list of (name, amount) tuples. Stops with a ValueError if the lists aren't equally long."""
