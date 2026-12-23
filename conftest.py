@@ -5,6 +5,8 @@ work   a copy of the folder being tested: the day's starter/ (yours), or solutio
 run    run("hello.py", "arg", stdin="5\\n") runs a file the way you do, and gives back what it printed
 load   load("members.py") opens a file as a module, to call its functions
 change change("meeting.py", "members", 10) gives a name another value in the copy, to see whether it's really used
+run_their_tests, check_their_tests
+       run the tests you wrote, against right code and against code with mistakes put in (Days 43-54)
 ai     the practice AI (Days 81-100). See tools/practice_ai.py
 """
 
@@ -103,6 +105,52 @@ def load(work, monkeypatch):
 
     yield load
     forget()
+
+
+@pytest.fixture
+def run_their_tests(work):
+    def run_their_tests(file: str, folder: Path = work) -> subprocess.CompletedProcess:
+        """Run the learner's test file in `folder` with pytest, away from the course's own settings."""
+        (folder / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
+        options = ["-q", "-x", "--tb=short", "-p", "no:cacheprovider", "--basetemp", str(folder.parent / "inner")]
+        env = {k: v for k, v in os.environ.items() if k not in ("PYTEST_ADDOPTS", "COURSE_REPORT")}
+        env |= {"PYTHONUTF8": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}  # without other plugins, it starts faster
+        command = [sys.executable, "-B", "-m", "pytest", file, *options]
+        try:
+            return subprocess.run(
+                command, cwd=folder, env=env, capture_output=True, text=True, encoding="utf-8", timeout=60
+            )
+        except subprocess.TimeoutExpired:
+            pytest.fail(f"{file} was still running after 60 seconds. Is there a loop that never ends?")
+
+    return run_their_tests
+
+
+@pytest.fixture
+def check_their_tests(request, work, run_their_tests):
+    def check_their_tests(file: str, code_file: str, mistakes: dict[str, tuple[str, str]]) -> None:
+        """The tests in `file` must pass with our right `code_file`, and fail with each mistake put into it.
+
+        `mistakes` maps a description to (what the right code says, what the wrong code says instead).
+        """
+        right = (Path(request.path).parent / "solution" / code_file).read_text(encoding="utf-8")
+        (work / code_file).write_text(right, encoding="utf-8")
+        p = run_their_tests(file)
+        if p.returncode == 5:
+            pytest.fail(f"There are no tests in {file} yet. A test is a function whose name starts with test_", False)
+        if p.returncode != 0:
+            pytest.fail(f"{code_file} is right here, but your tests in {file} don't pass:\n{p.stdout}{p.stderr}", False)
+        missed = []
+        for mistake, (old, new) in mistakes.items():
+            assert old in right, f"the course has a mistake: {old!r} isn't in {code_file}"
+            (work / code_file).write_text(right.replace(old, new), encoding="utf-8")
+            if run_their_tests(file).returncode == 0:
+                missed.append(f"  - {mistake}")
+        if missed:
+            said = f"We put mistakes into {code_file}, and your tests in {file} still passed. They didn't notice:\n"
+            pytest.fail(said + "\n".join(missed), False)
+
+    return check_their_tests
 
 
 @pytest.fixture
