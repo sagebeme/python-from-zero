@@ -1,0 +1,8 @@
+[
+  {"when": "question: .*(how long|pay back|repay)", "reply": "You pay the loan and its interest back within three months [7]."},
+  {"when": "question: .*(borrow|loan)", "reply": "You can borrow up to three times your own savings [5]. It costs 10 percent of the amount, once [6]."},
+  {"when": "question: .*(late|penalty)", "reply": "Coming late costs you a fine of 50 shillings [3]."},
+  {"when": "question: .*(join)", "reply": "Two members propose you, and you pay a joining fee of 1,000 shillings [11]."},
+  {"when": "question: .*(vote|decide)", "reply": "Every member has two votes [15]."},
+  {"when": "question: .*(weather)", "reply": "It will be sunny in Kisumu."}
+]
