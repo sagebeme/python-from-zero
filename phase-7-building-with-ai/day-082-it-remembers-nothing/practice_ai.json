@@ -1,0 +1,5 @@
+[
+  {"when": "how long|how many months", "reply": "You have three months to pay it back, Halima."},
+  {"when": "borrow|loan", "reply": "Hello Halima! You can borrow up to three times what you've saved, so for 9,000 you need savings of at least 3,000 shillings."},
+  {"when": "^(hi|hello|habari)", "reply": "Habari! How can I help you with Umoja today?"}
+]
