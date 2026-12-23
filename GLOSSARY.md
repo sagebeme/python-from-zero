@@ -73,7 +73,6 @@ Every word is explained in the lesson where you first need it. Here it is again,
 ## I–L
 
 - **idempotent**: doing it twice has the same effect as doing it once (76)
-- **immutable**: can't be changed from inside, like text and tuples (21)
 - **indentation**: the spaces in front of a line, which say what belongs together (7)
 - **index**: the place of something in a list, counted from 0 (18)
 - **inheritance**: a class that starts with everything another class has (50)
@@ -112,13 +111,12 @@ Every word is explained in the lesson where you first need it. Here it is again,
 - **practice AI**: this course's pretend AI, with prepared answers (81)
 - **prompt**: the text you send to a model (83)
 - **prompt injection**: hidden orders in a text that a model reads (95)
-- **PyPI**: the public shop of Python packages. Everything in it is free (38)
+- **PyPI**: the public collection of Python packages, where `pip` gets them (38)
 - **pytest**: the program that finds and runs tests (43)
 
 ## R–S
 
 - **RAG**, retrieval-augmented generation: find the right pieces first, then let the model answer from them (91)
-- **rate limit**: how many requests a service allows in a minute or a day (85)
 - **redirect**: an answer that says "go to that page now" (70)
 - **refactoring**: tidying up code without changing what it does (35)
 - **regular expression**, or regex: a pattern that describes the shape of a text (41)
