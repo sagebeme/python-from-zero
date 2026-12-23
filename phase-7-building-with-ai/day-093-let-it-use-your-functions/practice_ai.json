@@ -1,0 +1,10 @@
+[
+  {"role": "tool", "when": "\"savings\"", "reply": "The book says: {last}"},
+  {"role": "tool", "when": "\"total\"", "reply": "I worked it out with the tool: {last}"},
+  {"role": "tool", "when": "error", "reply": "I couldn't look that up. The tool said: {last}"},
+  {"when": "delete", "tool": {"name": "delete_member", "arguments": {"member": "Kevin Mutua"}}},
+  {"when": "halima", "tool": {"name": "get_savings", "arguments": {"member": "Halima Yusuf"}}},
+  {"when": "kevin", "tool": {"name": "get_savings", "arguments": {"member": "Kevin"}}},
+  {"when": "cost.*9,?000|9,?000.*cost", "tool": {"name": "loan_cost", "arguments": {"amount": 9000}}},
+  {"when": "hello|habari", "reply": "Habari, Mama Atieno. What would you like to know?"}
+]
