@@ -1,0 +1,8 @@
+[
+  {"when": "^busy", "status": 429, "retry_after": 1},
+  {"when": "^broken", "status": 500},
+  {"when": "^wrong key", "status": 401},
+  {"when": "^slow", "wait": 3, "reply": "Sorry that took so long."},
+  {"when": "^cut", "reply": "The rules of Umoja are: 1. We meet on the second Saturday. 2. Every member pays", "finish": "length"},
+  {"when": "rules", "reply": "Umoja meets on the second Saturday of each month at 2 pm. Every member pays 500 shillings at each meeting. Who comes late pays a fine of 50 shillings."}
+]
