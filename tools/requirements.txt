@@ -1,0 +1,3 @@
+# For checking the course itself: python tools/verify.py
+-r ../requirements-later.txt
+pytest-xdist==3.9.0

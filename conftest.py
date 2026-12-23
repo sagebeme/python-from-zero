@@ -1,0 +1,118 @@
+"""What every day's tests share.
+
+    work   a copy of the folder being tested: the day's starter/ (yours), or solution/ when COURSE_TARGET=solution.
+           Each test gets a new copy, so a test can never spoil your files
+    run    run("hello.py", "arg", stdin="5\\n") runs a file the way you do, and gives back what it printed
+    load   load("members.py") opens a file as a module, to call its functions
+    ai     the practice AI (Days 81-100). See tools/practice_ai.py
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass
+from importlib import import_module, invalidate_caches
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent / "tools"))
+sys.dont_write_bytecode = True
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "passes_on_starter: may pass before you've written anything")
+
+
+@dataclass
+class Result:
+    """What a program did: `out` is what it printed, `err` its error messages, `code` 0 if it ended well."""
+
+    out: str
+    err: str
+    code: int
+
+    @property
+    def lines(self) -> list[str]:
+        """The printed lines, without spaces at the ends and without empty lines."""
+        return [line.strip() for line in self.out.splitlines() if line.strip()]
+
+    def ok(self) -> "Result":
+        """Fail the test with the program's own error message if it crashed."""
+        assert self.code == 0, f"The program stopped with an error:\n{self.err}"
+        return self
+
+
+@pytest.fixture
+def work(request, tmp_path) -> Path:
+    which = os.environ.get("COURSE_TARGET", "starter")
+    folder = tmp_path / "work"
+    ignore = shutil.ignore_patterns("__pycache__", "*.db")
+    shutil.copytree(Path(request.path).parent / which, folder, ignore=ignore)
+    return folder
+
+
+@pytest.fixture
+def run(work):
+    def run(file: str, *args: str, stdin: str = "", timeout: float = 10, **env: str) -> Result:
+        command = [sys.executable, "-B", file, *args]
+        settings = {**os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", **env}
+        try:
+            p = subprocess.run(
+                command, cwd=work, input=stdin, capture_output=True, text=True, encoding="utf-8",
+                timeout=timeout, env=settings,
+            )  # fmt: skip
+        except subprocess.TimeoutExpired:
+            pytest.fail(f"{file} was still running after {timeout:.0f} seconds. Is there a loop that never ends?")
+        return Result(p.stdout, p.stderr, p.returncode)
+
+    return run
+
+
+@pytest.fixture
+def load(work, monkeypatch):
+    monkeypatch.chdir(work)
+    monkeypatch.syspath_prepend(str(work))
+    monkeypatch.setenv("MPLBACKEND", "Agg")
+
+    def forget():
+        for name, module in list(sys.modules.items()):
+            if str(getattr(module, "__file__", None) or "").startswith(str(work)):
+                del sys.modules[name]
+
+    def load(file: str):
+        invalidate_caches()
+        forget()
+        return import_module(file.removesuffix(".py").replace("/", "."))
+
+    yield load
+    forget()
+
+
+@pytest.fixture
+def ai(monkeypatch):
+    from practice_ai import PracticeAI
+
+    server = PracticeAI()
+    for name, value in server.settings().items():
+        monkeypatch.setenv(name, value)
+    yield server
+    server.close()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Write each test's outcome to the file named by COURSE_REPORT, for tools/verify.py."""
+    report = (yield).get_result()
+    path = os.environ.get("COURSE_REPORT")
+    if path and (report.when == "call" or report.outcome != "passed"):
+        entry = {
+            "nodeid": item.nodeid,
+            "outcome": report.outcome,
+            "when": report.when,
+            "passes_on_starter": item.get_closest_marker("passes_on_starter") is not None,
+        }
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")

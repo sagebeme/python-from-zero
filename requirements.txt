@@ -1,0 +1,2 @@
+# All you need until Day 38: the program that checks your work.
+pytest==9.2.0

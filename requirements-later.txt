@@ -1,0 +1,27 @@
+# Everything the course uses from Day 38 on. You install these on Day 38, when you know what installing means.
+-r requirements.txt
+
+# Phase 4: checking code
+ruff==0.17.8
+mypy==2.5.0
+
+# Phase 5: data and the internet
+requests==2.34.2
+types-requests==2.33.0.20261030
+beautifulsoup4==4.15.0
+pandas==3.1.2
+matplotlib==3.11.2
+openpyxl==3.1.5
+
+# Phase 6: the web
+fastapi==0.168.4
+uvicorn==0.58.0
+Jinja2==3.1.6
+python-multipart==0.0.37
+itsdangerous==2.2.0
+httpx==0.29.0
+httpx2==2.18.2
+
+# Phase 7: AI
+openai==3.76.1
+pydantic==2.14.4
