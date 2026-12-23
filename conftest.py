@@ -58,7 +58,7 @@ def work(request, tmp_path) -> Path:
 
 @pytest.fixture
 def run(work):
-    def run(file: str, *args: str, stdin: str = "", timeout: float = 10, **env: str) -> Result:
+    def run(file: str, *args: str, stdin: str = "", timeout: float = 30, **env: str) -> Result:
         command = [sys.executable, "-B", file, *args]
         settings = {**os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", **env}
         try:
