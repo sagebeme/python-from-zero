@@ -1,0 +1,8 @@
+[
+  {"when": "question: .*christmas", "reply": "{\"answer\": \"No, there is no meeting at Christmas.\", \"rule\": 1, \"quote\": \"We never meet on public holidays.\"}"},
+  {"when": "question: .*car", "reply": "{\"answer\": \"The rules don't say what a loan may be used for.\", \"rule\": null, \"quote\": null}"},
+  {"when": "question: .*(borrow|loan)", "reply": "{\"answer\": \"You can borrow up to three times your own savings.\", \"rule\": 5, \"quote\": \"up to three times their own savings\"}"},
+  {"when": "question: .*(late|penalty)", "reply": "{\"answer\": \"Coming late costs 50 shillings.\", \"rule\": 3, \"quote\": \"pays a fine of 50 shillings\"}"},
+  {"when": "question: .*join", "reply": "{\"answer\": \"Joining costs 1,000 shillings.\", \"rule\": 11, \"quote\": \"pays a joining fee of 1,000 shillings\"}"},
+  {"when": "question: .*meet", "reply": "{\"answer\": \"On the second Saturday of each month at 2 pm.\", \"rule\": 1, \"quote\": \"the second Saturday of each month at 2 pm\"}"}
+]
