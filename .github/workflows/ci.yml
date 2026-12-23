@@ -1,0 +1,54 @@
+# On every push and pull request: is the code clean, and does every day still work? A solution has to pass its tests,
+# an empty starter has to fail them, and the examples in the lessons have to print what the lessons say.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tidy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install ruff==0.17.8
+      - run: ruff check --output-format=github .
+      - name: The website's data, the source list and the phase pages match the lessons
+        run: python tools/sitedata.py --check
+
+  days:
+    needs: tidy
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.12" }  # the oldest we promise, and what Ubuntu 24.04 brings
+          - { os: ubuntu-24.04, python: "3.15" }
+          - { os: windows-2025, python: "3.14" }
+          - { os: macos-15, python: "3.14" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: "**/requirements*.txt"
+      - run: pip install -r tools/requirements.txt
+      - name: Solutions pass, starters fail, examples are true
+        run: python tools/verify.py
+        env:
+          PYTHONUTF8: "1"

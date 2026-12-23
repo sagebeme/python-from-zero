@@ -1,0 +1,51 @@
+# Publishes the website: site/ at the top, and beside it the lessons and pages it shows, and the whole course to download.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Put the site together
+        run: |
+          python3 tools/sitedata.py --check
+          mkdir _site
+          cp -r site/. _site/
+          git ls-files '*.md' LICENSE 'phase-*' ':!site' | xargs -d '\n' cp --parents -t _site
+          touch _site/.nojekyll
+          git archive --format=tar.gz --prefix=python-from-zero/ -o _site/python-from-zero.tar.gz HEAD
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  # A job of its own: straight after the upload, GitHub sometimes doesn't list the package yet, and publishing fails.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
