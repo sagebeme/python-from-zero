@@ -1,0 +1,9 @@
+[
+  {"question": "How much can I borrow?", "must": ["13,500"]},
+  {"question": "What have I saved?", "must": ["4,500"]},
+  {"question": "What is the penalty for coming late?", "must": ["50 shillings"]},
+  {"question": "What is the interest on a loan?", "must": ["10 percent"]},
+  {"question": "What does it cost to join?", "must": ["1,000 shillings"]},
+  {"question": "When do we meet?", "must": ["second Saturday"]},
+  {"question": "What is the wifi password?", "must": ["Please ask Njeri"]}
+]
