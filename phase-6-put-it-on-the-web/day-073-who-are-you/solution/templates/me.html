@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.name }}{% endblock %}
+
+{% block content %}
+<h1>Karibu, {{ member.name }}</h1>
+<p>Your savings</p>
+<p class="big">{{ savings | kes }}</p>
+<form method="post" action="/logout">
+  <button>Log out</button>
+</form>
+{% endblock %}
