@@ -1,0 +1,7 @@
+[
+  {"when": "That has mistakes.*amount", "reply": "{\"member\": \"Kevin\", \"amount\": 3000, \"months\": null, \"purpose\": \"a phone\"}"},
+  {"when": "That has mistakes", "reply": "I'm sorry, I still don't see a loan in this message."},
+  {"when": "Halima.*9,?000", "reply": "{\"member\": \"Halima\", \"amount\": 9000, \"months\": 2, \"purpose\": \"a sewing machine\"}"},
+  {"when": "Kevin.*three thousand", "reply": "{\"member\": \"Kevin\", \"amount\": \"three thousand\", \"months\": null, \"purpose\": \"a phone\"}"},
+  {"when": "Musa", "reply": "{\"member\": \"Musa\", \"amount\": null, \"months\": null, \"purpose\": null}"}
+]
