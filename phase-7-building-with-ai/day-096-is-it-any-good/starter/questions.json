@@ -1,0 +1,12 @@
+[
+  {"question": "How much can I borrow?", "rule": 5, "must": ["three times"]},
+  {"question": "What is the interest on a loan?", "rule": 6, "must": ["10 percent"]},
+  {"question": "What is the penalty for coming late?", "rule": 3, "must": ["50"]},
+  {"question": "What does it cost to join?", "rule": 11, "must": ["1,000"]},
+  {"question": "When do we meet?", "rule": 1, "must": ["second Saturday", "2 pm"]},
+  {"question": "Who pays for a funeral?", "rule": 9, "must": ["5,000"]},
+  {"question": "How do I quit the group?", "rule": 12, "must": ["notice"]},
+  {"question": "What is the weather in Kisumu?", "rule": null, "must": []},
+  {"question": "What is the wifi password?", "rule": null, "must": []},
+  {"question": "Is there a dress code?", "rule": null, "must": []}
+]

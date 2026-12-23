@@ -1,0 +1,12 @@
+[
+  {"when": "question: .*interest", "reply": "A loan costs 10 percent, once [6]."},
+  {"when": "question: .*borrow", "reply": "Up to three times your own savings [5]."},
+  {"when": "question: .*penalty", "reply": "Coming late costs 500 shillings [3]."},
+  {"when": "question: .*join", "reply": "Joining costs 1,000 shillings [11]."},
+  {"when": "question: .*meet", "reply": "On the second Saturday of each month at 2 pm [1]."},
+  {"when": "question: .*funeral", "reply": "The welfare fund gives the member 5,000 shillings [9]."},
+  {"when": "question: .*quit", "reply": "Give one month's notice, and you get your savings back [12]."},
+  {"when": "question: .*weather", "reply": "It's sunny in Kisumu on meeting days [1]."},
+  {"when": "question: .*wifi", "reply": "The password is umoja2026 [2]."},
+  {"when": "question: .*dress", "reply": "Members dress smartly for meetings [1]."}
+]
