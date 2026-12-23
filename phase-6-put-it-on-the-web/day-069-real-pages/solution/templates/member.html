@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ member.name }}</h1>
+<p>Savings</p>
+<p class="big">{{ member.savings | kes }}</p>
+<p><a href="/">All members</a></p>
+{% endblock %}

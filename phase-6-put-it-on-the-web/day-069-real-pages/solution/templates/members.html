@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Members of Umoja{% endblock %}
+
+{% block content %}
+<h1>Members</h1>
+{% if members %}
+<table>
+  <thead>
+    <tr><th>Name</th><th class="money">Savings</th></tr>
+  </thead>
+  <tbody>
+    {% for member in members %}
+    <tr>
+      <td><a href="/members/{{ member.number }}">{{ member.name }}</a></td>
+      <td class="money">{{ member.savings | kes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Together: <strong>{{ total | kes }}</strong></p>
+{% else %}
+<p>No members yet.</p>
+{% endif %}
+{% endblock %}

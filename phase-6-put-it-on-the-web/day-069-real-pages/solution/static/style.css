@@ -1,0 +1,75 @@
+/* One small style sheet for every page of Umoja's website. */
+
+:root {
+  --ink: #1f2a24;
+  --quiet: #55635b;
+  --paper: #fbf9f4;
+  --line: #d9d5c9;
+  --green: #1d5c43;
+  --red: #a3271c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.55 system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+header, main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  border-bottom: 3px solid var(--green);
+}
+
+header .brand { margin-right: auto; color: var(--green); font-weight: 700; text-decoration: none; }
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { margin-top: 2rem; font-size: 1.25rem; }
+a { color: var(--green); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem 0.5rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.money { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+label { display: block; margin-top: 1rem; font-weight: 600; }
+
+input, select {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--quiet);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+header form { margin: 0; }
+header button { margin: 0; padding: 0.25rem 0.75rem; }
+
+:focus-visible { outline: 3px solid #d98c1f; outline-offset: 2px; }
+
+.big { margin: 0.25rem 0; font-size: 2rem; font-weight: 700; }
+.quiet { color: var(--quiet); }
+.mistake { margin: 0.35rem 0 0; color: var(--red); font-weight: 600; }
