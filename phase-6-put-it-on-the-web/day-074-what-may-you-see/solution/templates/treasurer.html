@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}All members{% endblock %}
+
+{% block content %}
+<h1>All members</h1>
+<table>
+  <thead>
+    <tr><th>Name</th><th class="money">Savings</th></tr>
+  </thead>
+  <tbody>
+    {% for member in members %}
+    <tr>
+      <td><a href="/members/{{ member.id }}">{{ member.name }}</a></td>
+      <td class="money">{{ member.savings | kes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Record a fine</h2>
+<form method="post" action="/treasurer/fines">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+
+  <label for="member">Who paid</label>
+  <select id="member" name="member_id">
+    {% for member in members %}
+    <option value="{{ member.id }}">{{ member.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="amount">Shillings</label>
+  <input id="amount" name="amount" type="number" min="1" step="1" required>
+
+  <button>Record</button>
+</form>
+{% endblock %}
