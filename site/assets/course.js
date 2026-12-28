@@ -1588,6 +1588,7 @@ window.COURSE = {
    "teaches": "private data, removing names, fairness, when not to use AI",
    "dir": "phase-7-building-with-ai/day-098-not-everything-needs-ai",
    "files": [
+    "chat_answer.py",
     "kata.py",
     "private.py"
    ],

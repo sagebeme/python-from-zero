@@ -85,6 +85,84 @@ All of it goes in `private.py`. The pattern `PHONE` is ready-made.
 
 In `kata.py`, `right_by_group(marks)` takes the marks of an eval, each with a group, and returns the share of right answers for each group. Try it with your own questions from Day 96 in two languages.
 
+## Check your coding helper
+
+A tool that helps you write code is an AI service too. So ask today's question about it: does this need AI, and what may it see? You could write the next change yourself. Asking is fine, as long as you check what comes back. ([Learning with AI tools](../../WORKING-WITH-AI.md) has more on this.)
+
+**The wish.** `hide` should also hide ID numbers. In Mama Atieno's book, an ID number has 7 or 8 digits and always comes right after `ID` and a space. `ID 00000105` becomes `ID [ID-1]`. Nothing else changes.
+
+1. **Keep a copy.** Finish the steps above first. Then copy `private.py` to `private_before.py`, in the same folder.
+2. **Write one test that fails.** Make a new file in `starter/`, `test_ids.py`:
+
+   ```python
+   import pytest
+   from private import hide
+
+
+   def test_an_id_number_gets_a_label():
+       text, labels = hide("Halima, ID 00000105, wants a loan.", ["Halima Yusuf"])
+       assert text == "[PERSON-1], ID [ID-1], wants a loan."
+       assert labels == {"[PERSON-1]": "Halima Yusuf", "[ID-1]": "00000105"}
+
+
+   if __name__ == "__main__":
+       raise SystemExit(pytest.main([__file__, "-q"]))
+   ```
+
+   Run it with `python course.py run 98 test_ids.py`. It fails, because nobody has done the work yet.
+3. **Ask a chat app.** A free one is enough. Paste the wish, the `PHONE` line and the function `hide`. Leave out `MEMBERS`: here the names are made up, but in a real program that line would be real people. Don't paste keys or your `.env`. End with "Change nothing else."
+
+   **No chat app?** Use the answer in `chat_answer.py`. It's a made-up example, not a real AI tool's answer, and it has **three mistakes put in on purpose**. It comes with this message: "I've added ID numbers. They're found by the new pattern `ID` and get labels the same way as phone numbers. Everything else works as before." (The practice AI can't help here. It only knows prepared answers.)
+4. **Put it into `private.py`**, in place of the old `PHONE` and `hide`. Then answer four questions:
+   - **Do the old tests pass?** `python course.py test 98`
+   - **Does it hide what it says?** Run `test_ids.py`. Then read the wish again, word by word. What does it promise that your one test doesn't try?
+   - **Does it hide too much?** Try a text with other long numbers in it, such as an amount or a date.
+   - **Did it change something else?** Put `private.py` and `private_before.py` side by side, and compare them line by line.
+5. **Write a test for each mistake you find**, and mend it. If you can't explain a line, don't keep it. Copying `private_before.py` back is always allowed.
+
+<details>
+<summary>The three mistakes in chat_answer.py</summary>
+
+All the old tests pass, and so does the new one. Three things are still wrong:
+
+```python
+import chat_answer
+import private
+
+print(chat_answer.hide("Kevin has ID 0000104.", [])[0])
+print(chat_answer.hide("Paid on 09012027.", [])[0])
+print(chat_answer.hide("Call 0700-000-104.", [])[0])
+print(private.hide("Call 0700-000-104.", [])[0])
+```
+
+```output
+Kevin has ID 0000104.
+Paid on [ID-1].
+Call 0700-000-104.
+Call [PHONE-1].
+```
+
+1. **It hides too little.** The wish says 7 or 8 digits. `\d{8}` finds only 8, so Kevin's number leaves the computer.
+2. **It hides too much.** It never looks for the word `ID`. A date written as 8 digits becomes an ID number.
+3. **It changed something else.** In `PHONE`, `[ -]?` became ` ?`. Phone numbers with hyphens were hidden before (the last line is our `private.py`), and now they aren't. The message said that everything else works as before.
+
+To mend it, put the old `PHONE` line back, and use this for `ID`. The brackets mean that `findall` gives you only the digits:
+
+```python
+import re
+
+ID = re.compile(r"\bID (\d{7,8})\b")
+print(ID.findall("ID 0000104 and ID 00000105, paid on 09012027"))
+```
+
+```output
+['0000104', '00000105']
+```
+
+A real answer has other mistakes, or none. The four questions stay the same.
+
+</details>
+
 ## When you're stuck
 
 - **`[PERSON-1] Yusuf`**: you replaced the first name before the full name. In a pattern with `|`, put the longer one first.
