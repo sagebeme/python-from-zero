@@ -144,6 +144,8 @@ phase-2-functions-and-collections/day-019-one-list-two-names/
 
 Look into `solution/` only after you've tried. Read it, close it, and write your own version from memory. That works far better than copying.
 
+Thinking of asking ChatGPT, Claude or another AI tool for help? Read [WORKING-WITH-AI.md](WORKING-WITH-AI.md) first: how to use one as a tutor, which are free, and what never to paste.
+
 An hour a day is a plan, not a rule. Some days take twenty minutes and some take three evenings. If you miss a week, start again two days before the place where you stopped.
 
 ## If something doesn't work

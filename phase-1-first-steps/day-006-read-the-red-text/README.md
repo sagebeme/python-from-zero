@@ -164,6 +164,7 @@ Don't type 550 anywhere. The program has to work it out.
 - **I see only the bottom of the message**: scroll up in the terminal. The bottom line is the most important one, though.
 - **The same message comes again and again**: did you save the file?
 - **I don't understand the last line at all**: copy it into a search engine, without the names from your own program. Somebody has asked about it before.
+- **I want to ask an AI chat app**: try first, then ask it to *explain* the message, not to mend your file. [Learning with AI tools](../../WORKING-WITH-AI.md) has good questions to ask.
 
 ## Check yourself
 
