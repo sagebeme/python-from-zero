@@ -30,6 +30,7 @@ import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -42,6 +43,7 @@ HEADINGS = (
 )  # fmt: skip
 BROKEN = "# broken on purpose"  # the first line of a starter file that Python can't read until you repair it
 WORKERS = int(os.environ.get("COURSE_WORKERS", "4"))
+PRINTING = Lock()  # doctest takes over sys.stdout for the whole program, so only one day at a time may use it
 
 
 def chosen_days(args: list[str]) -> list[Path]:
@@ -96,11 +98,11 @@ def run_example(day: Path, code: str) -> str:
         practice = PracticeAI(day / "practice_ai.json") if (day / "practice_ai.json").is_file() else None
         if practice:
             env |= practice.settings()
-        try:
+        try:  # two minutes, because starting a web server can be very slow on GitHub's Macs (a name lookup)
             p = subprocess.run([sys.executable, "-B", "-"], input=code, cwd=folder, env=env, capture_output=True,
-                               text=True, encoding="utf-8", timeout=30)  # fmt: skip
+                               text=True, encoding="utf-8", timeout=120)  # fmt: skip
         except subprocess.TimeoutExpired:
-            return "(still running after 30 seconds)"
+            return "(still running after 2 minutes)"
         finally:
             if practice:
                 practice.close()
@@ -134,7 +136,8 @@ def check_examples(day: Path) -> list[str]:
         test = parser.get_doctest(block, {"__name__": "__main__"}, day.name, None, 0)
         said: list[str] = []
         options = doctest.ELLIPSIS | doctest.NORMALIZE_WHITESPACE | doctest.IGNORE_EXCEPTION_DETAIL
-        doctest.DocTestRunner(optionflags=options, verbose=False).run(test, out=said.append)
+        with PRINTING:
+            doctest.DocTestRunner(optionflags=options, verbose=False).run(test, out=said.append)
         if said:
             problems.append("README pycon example is wrong: " + " ".join("".join(said).split())[-300:])
     return problems
