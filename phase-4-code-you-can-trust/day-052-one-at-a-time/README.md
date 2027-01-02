@@ -88,6 +88,43 @@ print(list(islice(even_numbers(), 5)))
 
 Something you can loop over is an `Iterable`, and what a generator returns is an `Iterator`. In brackets stands what comes out: `Iterator[int]`. Both come from `collections.abc`.
 
+### A limit makes you think
+
+In the 1990s the PlayStation had 2 megabytes of memory. The levels of the game Crash Bandicoot were 8 to 16. So Andy Gavin, who programmed it with a small team, [wrote a system](https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/) that kept only part of a level in memory at a time. That's today's idea: hold what you need now, and let go of the rest.
+
+Your laptop has thousands of times more memory, so nothing stops you from reading everything into a list. Nothing, until the file from Kisumu comes. So set the limit yourself, and measure. `tracemalloc` tells you the most memory Python used at one moment:
+
+```python
+import tracemalloc
+
+
+def payments(count):
+    for number in range(count):
+        yield number % 1000
+
+
+def peak_kb(job):
+    tracemalloc.start()
+    job()
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    return peak // 1024
+
+
+LIMIT_KB = 1000
+print(peak_kb(lambda: sum(list(payments(1_000_000)))) < LIMIT_KB)
+print(peak_kb(lambda: sum(payments(1_000_000))) < LIMIT_KB)
+```
+
+```output
+False
+True
+```
+
+Same sum, same million payments. With the list, the peak was about 31,000 KB on the laptop this was written on. With the generator, less than 1. Print the numbers and see yours.
+
+**Is it always worth it?** No. Umoja's own file is small, and a list is easier to work with. Ask first how big it can get, and who has to wait or pay when it does. Then measure.
+
 ## Predict first
 
 ```python
@@ -145,6 +182,7 @@ In `kata.py`, write `meeting_days(year, month)`. It yields the second Saturday o
 1. What happens when you call a function that has a `yield` in it?
 2. Why does `len(countdown(3))` raise a `TypeError`?
 3. When is a list better than a generator?
+4. You want to know how many payments there are, and stay under the limit. Why is `len(list(...))` a bad way, and what would you write?
 
 <details>
 <summary>Answers</summary>
@@ -153,6 +191,7 @@ In `kata.py`, write `meeting_days(year, month)`. It yields the second Saturday o
 2. A generator doesn't know how many items will come. It would have to run to the end to find out, and then they'd be gone.
 3. When you need the items more than once, in another order, or need to know how many there are.
 
+4. It builds the whole list only to count it, so it needs all that memory. `sum(1 for payment in payments(1_000_000))` counts them one at a time. Check both with `peak_kb`.
 </details>
 
 ## Sources
@@ -160,3 +199,5 @@ In `kata.py`, write `meeting_days(year, month)`. It yields the second Saturday o
 - [Python tutorial: generators](https://docs.python.org/3/tutorial/classes.html#generators)
 - [Python documentation: functional programming HOWTO, iterators](https://docs.python.org/3/howto/functional.html#iterators)
 - [Ned Batchelder: loop like a native](https://nedbatchelder.com/text/iter.html)
+- [Python documentation: `tracemalloc`](https://docs.python.org/3/library/tracemalloc.html)
+- [Andy Gavin: Making Crash Bandicoot, part 3](https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/)
